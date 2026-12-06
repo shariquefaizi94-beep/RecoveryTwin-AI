@@ -1,9 +1,13 @@
 name: Release
 
-# Push a tag such as v0.1.0 to test, build and publish a release:
-#   - Python wheel and source distribution attached to a GitHub release
-#   - Container image on GitHub Container Registry (shown under the repo's Packages)
+# Publish a release in the GitHub UI (new tag v0.1.0, target main) or push a tag such as
+# v0.1.0. This workflow then tests and builds the package and:
+#   - attaches the Python wheel and source distribution to the GitHub release
+#     (creating it, or filling in an empty description from CHANGELOG.md)
+#   - publishes a container image to GitHub Container Registry (the repo's Packages)
 on:
+  release:
+    types: [published]
   push:
     tags: ['v*.*.*']
   workflow_dispatch:
@@ -16,7 +20,7 @@ permissions:
   contents: read
 
 env:
-  RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+  RELEASE_TAG: ${{ github.event.release.tag_name || github.event.inputs.tag || github.ref_name }}
 
 jobs:
   build:
@@ -65,15 +69,23 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: release-files
-      - name: Create the GitHub release
+      - name: Create or update the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$RELEASE_TAG" dist/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "RecoveryTwin AI $RELEASE_TAG" \
-            --notes-file release-notes.md \
-            --verify-tag
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+            body=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body)
+            if [ -z "$body" ]; then
+              gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --notes-file release-notes.md
+            fi
+          else
+            gh release create "$RELEASE_TAG" dist/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "RecoveryTwin AI $RELEASE_TAG" \
+              --notes-file release-notes.md \
+              --verify-tag
+          fi
 
   container:
     needs: build
