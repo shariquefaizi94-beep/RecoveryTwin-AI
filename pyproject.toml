@@ -5,16 +5,37 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "recoverytwin-ai-lab"
 version = "0.1.0"
-description = "Verification-first synthetic incident recovery laboratory"
+description = "Verification-first AI incident recovery: simulate fixes for PostgreSQL, Kafka and Redis outages, gate them on SLOs and data integrity, and audit every decision with TraceProof."
 requires-python = ">=3.10"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Sharique Faizi"}]
+keywords = ["sre", "incident-response", "ai-agents", "llm", "ai-safety", "simulation", "kafka", "postgresql", "redis", "amazon-bedrock", "traceproof"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Framework :: FastAPI",
+  "Topic :: System :: Monitoring",
+  "Topic :: System :: Systems Administration",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.32,<1", "traceproof-agent-audit==0.2.0"]
 
 [project.optional-dependencies]
 test = ["httpx>=0.27,<1"]
 aws = ["boto3>=1.40,<2"]
+
+[project.urls]
+Homepage = "https://github.com/shariquefaizi94-beep/RecoveryTwin-AI"
+Documentation = "https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/tree/main/docs"
+Changelog = "https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/blob/main/CHANGELOG.md"
+Issues = "https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/issues"
 
 [project.scripts]
 recoverytwin = "recoverytwin.__main__:main"

@@ -5,6 +5,7 @@
 [![RecoveryTwin verification](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/actions/workflows/ci.yml)
 [![Floci integration](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/actions/workflows/floci.yml/badge.svg)](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/actions/workflows/floci.yml)
 [![Stars](https://img.shields.io/github/stars/shariquefaizi94-beep/RecoveryTwin-AI?style=social)](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/stargazers)
+[![Release](https://img.shields.io/github/v/release/shariquefaizi94-beep/RecoveryTwin-AI?color=159579)](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/releases/latest)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![License](https://img.shields.io/badge/License-MIT-159579)
 ![Scope](https://img.shields.io/badge/Scope-Simulation%20only-F2BC75)
@@ -58,6 +59,14 @@ Or evaluate an incident straight from the terminal:
 ```bash
 recoverytwin evaluate --incident db-saturation
 ```
+
+Prefer a container? Every release publishes an image to GitHub Container Registry:
+
+```bash
+docker run --rm -p 127.0.0.1:8080:8080 ghcr.io/shariquefaizi94-beep/recoverytwin-ai:latest
+```
+
+To pin a version, install the wheel from the [latest release](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/releases/latest) or use a tag such as `recoverytwin-ai:0.1.0`. See the [changelog](CHANGELOG.md) for what changed.
 
 ## See the recovery
 
