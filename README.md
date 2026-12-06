@@ -147,6 +147,19 @@ flowchart TD
 
 </details>
 
+### The life of one recovery run
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/run-lifecycle-dark.svg">
+    <img src="assets/diagrams/run-lifecycle-light.svg" alt="Lifecycle of one recovery run: Evaluated, then Approved when a person confirms an eligible plan, then Token consumed when execute is called, then Recovery verified if the gate and TraceProof audit pass again. Branches: No safe plan, Expired after 60 seconds or the 15-minute run TTL, and Blocked when the re-check fails." width="880">
+  </picture>
+</p>
+
+The token is consumed **before** anything runs, and the plan is simulated and audited a second time, so a replayed or late token, or a plan that stopped being safe, never reaches the twin. Refused requests return 409 and leave the run unchanged.
+
+<sub>Made with [Archify](https://github.com/tt-a1i/archify); each step links to the code that implements it in [`assets/diagrams/run-lifecycle.archify.json`](assets/diagrams/run-lifecycle.archify.json).</sub>
+
 ## Three-project ecosystem
 
 | Project | Integration |
