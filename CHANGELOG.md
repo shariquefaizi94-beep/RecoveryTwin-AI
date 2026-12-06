@@ -32,6 +32,10 @@ incident fix is safe before anyone touches production.
   untrusted and validated against the action catalog, with a no-cost Floci fixture test.
 - **Prometheus metrics** at `/api/metrics` with low-cardinality labels.
 - **Container image** published to GitHub Container Registry.
+- **Interactive Archify architecture page** in the workbench and the public demo, with
+  every component linked to its source; served under its own isolated, no-network
+  Content Security Policy.
+- **Public read-only demo** on GitHub Pages, redeployed on every push to `main`.
 - Documentation: architecture (with an animated diagram), security model, AWS guide,
   roadmap and contributing guide.
 

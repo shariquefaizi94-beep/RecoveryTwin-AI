@@ -14,6 +14,16 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/health").json()["external_actions"],False)
         self.assertEqual(len(self.client.get("/api/incidents").json()),3)
 
+    def test_architecture_page_has_isolated_csp(self):
+        page=self.client.get("/assets/architecture.html")
+        self.assertEqual(page.status_code,200)
+        self.assertIn("RecoveryTwin AI",page.text)
+        csp=page.headers["content-security-policy"]
+        self.assertIn("connect-src 'none'",csp)
+        self.assertIn("default-src 'none'",csp)
+        self.assertNotIn("unsafe-inline",self.client.get("/").headers["content-security-policy"])
+        self.assertNotIn("unsafe-inline",self.client.get("/assets/app.js").headers["content-security-policy"])
+
     def test_unknown_scenario_and_extra_fields(self):
         self.assertEqual(self.client.post("/api/evaluations",json={"incident_id":"unknown"}).status_code,404)
         self.assertEqual(self.client.post("/api/evaluations",json={"incident_id":"db-saturation","command":"delete"}).status_code,422)

@@ -9,6 +9,12 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from .domain import CATALOG, INCIDENTS, incident_public
 from .service import RecoveryService, Conflict
 
+ARCHITECTURE_CSP = (
+    "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
+    "img-src 'self' data: blob:; font-src data:; media-src blob:; worker-src blob:; "
+    "connect-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"
+)
+
 
 class StrictRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -42,7 +48,10 @@ def create_app(service=None):
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Cache-Control"] = "no-store"
         # Swagger UI uses its own external assets; apply CSP only to app interface.
-        if request.url.path not in ("/docs", "/redoc"):
+        if request.url.path == "/assets/architecture.html":
+            # Self-contained, read-only Archify diagram: inline code only, no network access.
+            response.headers["Content-Security-Policy"] = ARCHITECTURE_CSP
+        elif request.url.path not in ("/docs", "/redoc"):
             response.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"
         return response
 

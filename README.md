@@ -15,7 +15,7 @@
 
 RecoveryTwin runs every candidate remediation through a simulated distributed-system twin first — and only lets through plans that keep SLOs and data intact.
 
-[Try it in 60 seconds](#try-it-in-60-seconds) · [Architecture](docs/architecture.md) · [Security](docs/security.md) · [AWS & Floci](docs/aws.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+[**Live demo**](https://shariquefaizi94-beep.github.io/RecoveryTwin-AI/) · [Interactive architecture](https://shariquefaizi94-beep.github.io/RecoveryTwin-AI/assets/architecture.html) · [Try it in 60 seconds](#try-it-in-60-seconds) · [Architecture](docs/architecture.md) · [Security](docs/security.md) · [AWS & Floci](docs/aws.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 <br>
 
@@ -123,6 +123,8 @@ docker run --rm -p 127.0.0.1:8080:8080 recoverytwin-ai:local
 </p>
 
 A plan is **eligible only if** it takes no data-loss action, drops zero messages, meets every SLO limit and passes the TraceProof audit. The confirmation token is issued only for an eligible plan, is short-lived and single-use, and the "execution" touches only the synthetic twin.
+
+**[Explore the interactive version →](https://shariquefaizi94-beep.github.io/RecoveryTwin-AI/assets/architecture.html)** Zoom, trace a route, switch themes and click any component to see the source it maps to. It is also available in the local workbench under **Architecture**.
 
 <sub>Diagram made with [Archify](https://github.com/tt-a1i/archify); every component is traced to the source lines that implement it in [`assets/diagrams/architecture.archify.json`](assets/diagrams/architecture.archify.json).</sub>
 

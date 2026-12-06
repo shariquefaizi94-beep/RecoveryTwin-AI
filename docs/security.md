@@ -27,6 +27,11 @@ authentication or tenant isolation in a hostile environment.
    An optional paired integration exercises HMAC attestation of synthetic traces.
 7. Optional live Bedrock requests require explicit opt-in. Floci endpoint is
    restricted to explicit loopback HTTP; the server never accepts model URLs.
+8. The dashboard and API send a strict same-origin Content Security Policy with no
+   inline code. The single exception is the self-contained Archify architecture
+   page (`/assets/architecture.html`), which needs inline script and style; it gets
+   its own policy with `default-src 'none'` and `connect-src 'none'`, so it cannot
+   load remote code or make network requests.
 
 ## Deliberately excluded
 
