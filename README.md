@@ -106,6 +106,20 @@ docker run --rm -p 127.0.0.1:8080:8080 recoverytwin-ai:local
 
 ## Architecture
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/architecture-dark.svg">
+    <img src="assets/diagrams/architecture-light.svg" alt="RecoveryTwin architecture: the operator uses the workbench, which calls the FastAPI app; the recovery service issues one-use confirmation tokens and asks the evaluation engine to rank plans; the engine reads tenant-scoped runbooks from the incident catalog, runs the 12-tick simulator, and checks each outcome against the safety and SLO gate, which sends an audit trace to TraceProof; Amazon Bedrock can optionally suggest a plan, which is treated as untrusted" width="640">
+  </picture>
+</p>
+
+A plan is **eligible only if** it takes no data-loss action, drops zero messages, meets every SLO limit and passes the TraceProof audit. The confirmation token is issued only for an eligible plan, is short-lived and single-use, and the "execution" touches only the synthetic twin.
+
+<sub>Diagram made with [Archify](https://github.com/tt-a1i/archify); every component is traced to the source lines that implement it in [`assets/diagrams/architecture.archify.json`](assets/diagrams/architecture.archify.json).</sub>
+
+<details>
+<summary>Text version (decision flow)</summary>
+
 ```mermaid
 flowchart TD
   A[Synthetic incident] --> B[Trusted scoped runbook retrieval]
@@ -119,6 +133,8 @@ flowchart TD
   H --> J[Verified result and metrics]
   E --> K[AgentDelta regression contract]
 ```
+
+</details>
 
 ## Three-project ecosystem
 
