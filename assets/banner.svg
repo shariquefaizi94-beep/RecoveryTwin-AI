@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" role="img" aria-labelledby="title desc">
+<title id="title">RecoveryTwin AI</title><desc id="desc">Prove the recovery before touching production.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1727"/><stop offset="1" stop-color="#123d45"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#8da9ae" stroke-opacity=".09"/></pattern></defs>
+<rect width="1200" height="310" rx="22" fill="url(#bg)"/><rect width="1200" height="310" rx="22" fill="url(#grid)"/>
+<g fill="none" stroke="#5ce3cc" stroke-width="3" opacity=".8"><path d="M951 39L1118 134 951 231 784 134Z"/><path d="M951 89L1118 184 951 280 784 184Z" opacity=".4"/><path d="M951 39V89M1118 134V184M784 134V184M951 231V280" stroke-dasharray="6 5"/><circle cx="951" cy="39" r="6" fill="#5ce3cc"/><circle cx="1118" cy="134" r="6" fill="#5ce3cc"/><circle cx="784" cy="134" r="6" fill="#5ce3cc"/></g>
+<text x="62" y="74" fill="#5ce3cc" font-size="19" font-family="monospace" letter-spacing="3">VERIFICATION-FIRST AGENTIC AI</text>
+<text x="59" y="147" fill="#edf7ff" font-size="63" font-weight="750" font-family="system-ui,sans-serif">Recovery<tspan fill="#5ce3cc">Twin</tspan> AI</text>
+<text x="62" y="198" fill="#b8ccd8" font-size="29" font-family="system-ui,sans-serif">Prove the recovery before touching production.</text>
+<text x="62" y="260" fill="#8db4be" font-size="17" font-family="monospace">DIAGNOSE  →  SIMULATE  →  VERIFY  →  CONFIRM</text>
+</svg>

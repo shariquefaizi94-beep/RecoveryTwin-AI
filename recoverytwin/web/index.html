@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="RecoveryTwin AI — verification-first synthetic distributed-system incident recovery.">
+<title>RecoveryTwin AI · Incident recovery lab</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./" aria-label="RecoveryTwin AI home"><span class="logo">◇</span><span>Recovery<span class="aqua">Twin</span><small> AI</small></span></a>
+  <div class="nav-right"><span id="mode" class="chip muted">Connecting…</span><a href="https://github.com/shariquefaizi94-beep/RecoveryTwin-AI">GitHub ↗</a></div>
+</header>
+<main>
+<section class="hero">
+  <div class="eyebrow"><span class="spark"></span> VERIFICATION-FIRST INCIDENT RECOVERY</div>
+  <h1>Prove the recovery.<br><span>Before touching production.</span></h1>
+  <p>Explore a synthetic distributed system, compare remediation strategies, and verify each decision against an independent policy.</p>
+  <div class="tags"><span>TraceProof audit</span><span>Deterministic digital twin</span><span>Zero production actions</span></div>
+</section>
+<section class="workbench" aria-labelledby="workbench-title">
+  <div class="sectiontop"><div><div class="eyebrow">01 / INCIDENT CONTROL</div><h2 id="workbench-title">Recovery workbench</h2></div><span class="chip amber">Synthetic lab</span></div>
+  <div class="scenario-options" id="scenarios" aria-label="Select incident"></div>
+  <div id="status" class="subtle" role="status" aria-live="polite">Loading scenario data…</div>
+  <div class="summary" id="summary" hidden>
+    <div><div class="eyebrow">CURRENT INCIDENT</div><h3 id="incident-title">—</h3><p id="diagnosis">—</p></div>
+    <div class="recommend"><div class="eyebrow">RECOMMENDED RECOVERY</div><h3 id="recommended">—</h3><p>Risk-first ranking · local policy gate</p></div>
+  </div>
+  <div class="metrics" id="metrics"></div>
+  <div class="layout">
+    <article class="panel">
+      <div class="panel-top"><div><div class="eyebrow">02 / COUNTERFACTUAL SIMULATION</div><h3>Recovery trajectory</h3></div><label class="selector">Metric<select id="metric"><option value="lag">Queue backlog</option><option value="latency_ms">Latency (ms)</option><option value="error_bps">Errors (basis points)</option><option value="connection_pressure_pct">Connection pressure (%)</option><option value="dropped">Messages discarded</option></select></label></div>
+      <div class="legend"><span class="line-key baseline"></span> No action <span class="line-key candidate"></span> Selected plan <span class="line-key threshold"></span> SLO limit</div>
+      <svg id="chart" viewBox="0 0 640 270" role="img" aria-label="Baseline and selected recovery trajectories"></svg>
+      <p class="subtle" id="chart-desc">A 12-tick synthetic workload model, not production telemetry.</p>
+    </article>
+    <aside class="panel">
+      <div class="eyebrow">03 / REMEDIATION CANDIDATES</div><h3>Compare actions</h3>
+      <div id="plans" class="plan-list"></div>
+      <div id="gate" class="gate" role="status"></div>
+      <button id="execute" class="primary" disabled>Confirm simulated recovery</button>
+      <p class="subtle" id="execute-note">No external actions are available.</p>
+      <div id="execution" role="status" aria-live="polite"></div>
+    </aside>
+  </div>
+  <div class="layout bottom">
+    <article class="panel">
+      <div class="eyebrow">04 / RETRIEVAL EVIDENCE</div><h3>Trusted runbooks</h3>
+      <p class="subtle">Only authorized, scenario-relevant documents enter the context.</p>
+      <div id="docs"></div>
+    </article>
+    <article class="panel">
+      <div class="eyebrow">05 / INDEPENDENT VERIFICATION</div><h3>Audit evidence</h3>
+      <p id="audit-summary"></p><p class="subtle">A passing trace audit validates evidence scope and approval rules, not recovery quality.</p>
+      <details><summary>View synthetic JSONL trace</summary><pre id="trace"></pre></details>
+      <p class="hash" id="hash"></p>
+    </article>
+  </div>
+</section>
+<section class="ecosystem"><div class="eyebrow">THE OPEN-SOURCE ECOSYSTEM</div><h2>From diagnosis to proof.</h2>
+<div class="cards"><a href="https://github.com/shariquefaizi94-beep/AgentDelta" class="panel"><span class="icon">Δ</span><h3>AgentDelta</h3><p>Release regression and evaluation gates.</p></a>
+<a href="https://github.com/shariquefaizi94-beep/traceproof" class="panel"><span class="icon">✓</span><h3>TraceProof</h3><p>Independent execution policy and audit evidence.</p></a>
+<a href="https://github.com/shariquefaizi94-beep/RecoveryTwin-AI" class="panel"><span class="icon">◇</span><h3>RecoveryTwin AI</h3><p>Simulation-first incident recovery orchestration.</p></a></div>
+</section>
+</main>
+<footer>Built by Sharique Faizi · AWS Certified Generative AI Developer – Professional <span>MIT · Simulation only</span></footer>
+</body></html>

@@ -1,0 +1,32 @@
+name: Floci Bedrock integration
+on:
+  push:
+    paths: ['recoverytwin/**','infra/floci/**','scripts/floci_check.py','.github/workflows/floci.yml','pyproject.toml']
+  pull_request:
+    paths: ['recoverytwin/**','infra/floci/**','scripts/floci_check.py','.github/workflows/floci.yml','pyproject.toml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[aws]'
+      - run: docker compose -f infra/floci/compose.yaml up -d
+      - name: Verify local Bedrock Converse safety contract
+        shell: bash
+        run: python scripts/floci_check.py | tee floci-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: floci-recovery-results
+          path: floci-results.json
+          if-no-files-found: error
+      - if: failure()
+        run: docker compose -f infra/floci/compose.yaml logs --tail=120
+      - if: always()
+        run: docker compose -f infra/floci/compose.yaml down -v

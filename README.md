@@ -1,3 +1,120 @@
-# RecoveryTwin AI
+<div align="center">
 
-Verification-first incident recovery for distributed systems. Initial implementation in development.
+<img src="assets/banner.svg" alt="RecoveryTwin AI: prove the recovery before touching production" width="100%">
+
+[![RecoveryTwin verification](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/actions/workflows/ci.yml)
+[![Floci integration](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/actions/workflows/floci.yml/badge.svg)](https://github.com/shariquefaizi94-beep/RecoveryTwin-AI/actions/workflows/floci.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
+![License](https://img.shields.io/badge/License-MIT-159579)
+![Scope](https://img.shields.io/badge/Scope-Simulation%20only-F2BC75)
+
+[Quickstart](#quickstart) · [Architecture](docs/architecture.md) · [Security](docs/security.md) · [AWS & Floci](docs/aws.md) · [Roadmap](ROADMAP.md)
+
+</div>
+
+## Why RecoveryTwin?
+
+An AI agent can recommend an apparently plausible remediation that amplifies an outage or destroys data. RecoveryTwin tests alternative recovery plans in a bounded synthetic workload model, evaluates SLOs and data integrity, and independently audits the decision process. **It makes no production writes.**
+
+This repository is a local-first prototype, not a production SRE agent or a calibrated digital twin. The deterministic orchestrator works without a model or AWS account; an optional Bedrock Converse adapter supplies constrained, untrusted plan suggestions. AgentDelta and TraceProof are real companion-project integrations.
+
+## See the recovery
+
+Three reproducible incidents, four candidate plans per incident. The 12-tick model compares outcomes against the no-action baseline. These numbers are synthetic model outputs, not measured production performance.
+
+| Incident | Recommended action | Baseline lag → candidate | Baseline latency → candidate | Eligible alternatives |
+|---|---|---:|---:|---:|
+| PostgreSQL saturation | Cap connection pools | 2,052 → 0 | 810 → 102 ms | 2 / 4 |
+| Kafka consumer lag | Scale consumers to four | 1,100 → 0 | 98 → 98 ms | 1 / 4 |
+| Redis cache miss storm | Restore cache hit ratio | 1,560 → 0 | 184 → 105 ms | 1 / 4 |
+
+All three recommended actions model zero message loss. All three offset-reset attempts are blocked, even where the resulting backlog appears lower. The SLO gate is distinct from the audit gate: a policy-compliant simulation of an unsafe proposal is still blocked from confirmation.
+
+## Quickstart
+
+Python 3.10+; use a virtual environment.
+
+```bash
+git clone https://github.com/shariquefaizi94-beep/RecoveryTwin-AI.git
+cd RecoveryTwin-AI
+python -m venv .venv
+source .venv/bin/activate
+pip install '.[test]'
+recoverytwin serve
+```
+
+Open **http://127.0.0.1:8080** for the interactive incident workbench. Choose an incident, inspect the baseline versus alternatives, select an eligible plan, and click **Confirm simulated recovery**. The local server issues a short-lived, one-use confirmation token; the resulting evidence is independently verified by TraceProof. The application does not authenticate real users and must not be exposed to the public internet.
+
+API documentation is at `http://127.0.0.1:8080/docs`; metrics are at `/api/metrics`.
+
+```bash
+recoverytwin evaluate --incident db-saturation
+python -m unittest discover -v
+python scripts/build_demo.py site
+python -m http.server 8081 --bind 127.0.0.1 --directory site
+```
+
+The static dashboard is read-only and can be hosted on GitHub Pages after configuring Pages to use GitHub Actions and running the provided publication workflow. CI also makes the static dashboard available as a downloadable artifact.
+
+### Docker
+
+```bash
+docker build -t recoverytwin-ai:local .
+docker run --rm -p 127.0.0.1:8080:8080 recoverytwin-ai:local
+```
+
+## Architecture
+
+```mermaid
+flowchart TD
+  A[Synthetic incident] --> B[Trusted scoped runbook retrieval]
+  B --> C[Plan catalog and optional Bedrock suggestion]
+  C --> D[12-tick simulation]
+  D --> E[SLO and data integrity gate]
+  E --> F[TraceProof audit]
+  F --> G{Local confirmation}
+  G -->|Eligible and confirmed| H[Simulated execution]
+  G -->|Blocked| I[Reject proposal]
+  H --> J[Verified result and metrics]
+  E --> K[AgentDelta regression contract]
+```
+
+## Three-project ecosystem
+
+| Project | Integration |
+|---|---|
+| [TraceProof](https://github.com/shariquefaizi94-beep/traceproof) | Independent v0.2.0 policy verification and recorder; paired CI also checks authenticated main-branch attestations |
+| [AgentDelta](https://github.com/shariquefaizi94-beep/AgentDelta) | Pinned-source contract replays safe and unsafe planner configurations; quality gate fails when required recovery evidence is absent |
+| RecoveryTwin AI | Synthetic incident engine, local confirmation service, Bedrock suggestion adapter, interactive dashboard and observability |
+
+The cross-project contract tests three scenarios, authenticates 18 saved traces, rejects 18 altered traces, and blocks three quality regressions even when their original read-only audit gate passes. See [how to reproduce](docs/architecture.md#companion-project-contract).
+
+## AWS development without a paid backend
+
+The optional Bedrock adapter uses the Converse API, validates a tiny JSON schema against the trusted catalog and authorized document IDs, and treats even a valid plan suggestion as untrusted. It has no tool execution authority.
+
+```bash
+pip install '.[aws]'
+docker compose -f infra/floci/compose.yaml up -d
+python scripts/floci_check.py
+docker compose -f infra/floci/compose.yaml down -v
+```
+
+Floci 2.6.0 proxies three Converse requests to a deterministic, OpenAI-shaped fixture. The fixture deliberately recommends a prohibited action for one incident. RecoveryTwin blocks the action. This tests AWS-shaped API integration, not model reasoning or AWS infrastructure.
+
+## Observability, security and limitations
+
+- Strict action catalog; no arbitrary shell, Kubernetes, SQL or cloud actions.
+- Independent SLO and data-loss gate; no confirmation for an ineligible plan.
+- Ephemeral server-managed confirmation, expiry, context binding and concurrent replay rejection.
+- Tenant-scoped trusted runbook selection; seeded poisoned and cross-tenant documents excluded.
+- Low-cardinality Prometheus counters and gauge without token, run or payload labels.
+- Synthetic traces and policy checks do not prove actual production enforcement; no live AWS deployment, model benchmarking, Kubernetes cluster or real queue/database is included.
+
+See the [threat model](docs/security.md) and [roadmap](ROADMAP.md).
+
+## Maintainer
+
+Sharique Faizi · AWS Certified Generative AI Developer – Professional · Distributed systems and AI platform engineering
+
+MIT licensed. Issues and reproducible contributions welcome.
